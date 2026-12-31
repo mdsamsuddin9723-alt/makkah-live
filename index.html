@@ -128,5 +128,39 @@ Travel In Makkah · Your trusted Hajj &amp; Umrah companion · <a href="https://
 <small>Share image: "The Kaaba during Hajj" by Adli Wahid, <a href="https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small>
 </footer>
 <script>document.getElementById("sndBtn").addEventListener("click",function(){var f=document.getElementById("mlive").contentWindow;["unMute","playVideo"].forEach(function(c){f.postMessage(JSON.stringify({event:"command",func:c,args:[]}),"*")});f.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");this.style.display="none"});</script>
+
+<!-- Free checklist popup -->
+<style>
+#ckp{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(8,20,38,.62);backdrop-filter:blur(3px);padding:16px}
+#ckp.on{display:flex;animation:ckf .35s ease}
+@keyframes ckf{from{opacity:0}to{opacity:1}}
+#ckp .bx{position:relative;max-width:420px;width:100%;background:linear-gradient(180deg,#132f52,#0c2240);color:#fff;border:1.5px solid #C9A962;border-radius:22px;padding:24px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:ckup .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes ckup{from{transform:translateY(30px) scale(.96)}to{transform:none}}
+#ckp img{width:150px;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotate(-3deg);margin:-60px auto 10px;display:block;border:2px solid #C9A962}
+#ckp .tg{display:inline-block;background:#C9A962;color:#0F2A4A;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:999px;padding:4px 12px}
+#ckp h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1;margin:10px 0 6px}
+#ckp p{margin:0 0 16px;opacity:.85;font-size:15px}
+#ckp a.go{display:block;background:linear-gradient(180deg,#E3C27A,#C9A962);color:#0F2A4A;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 10px 26px rgba(201,169,98,.35)}
+#ckp .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:26px;opacity:.7;cursor:pointer}
+#ckp small{display:block;margin-top:10px;opacity:.6;font-size:12px}
+#ckpill{position:fixed;right:14px;bottom:14px;z-index:60;display:none;background:#C9A962;color:#0F2A4A;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+</style>
+<div id="ckp" role="dialog" aria-label="Free Umrah packing checklist"><div class="bx">
+<button class="x" aria-label="Close">&times;</button>
+<img src="/umrah-packing-list/cover.webp" alt="Umrah Packing Checklist cover" width="150" height="194">
+<span class="tg">FREE PDF &bull; 2027</span>
+<h3>The Complete Umrah Packing Checklist</h3>
+<p>64 essentials, ihram scent-free swaps and a last-24-hours check. Tap to tick as you pack.</p>
+<a class="go" href="/umrah-packing-list/">&#11015; Get the Free Checklist</a>
+<small>16 pages &bull; no sign-up</small></div></div>
+<a id="ckpill" href="/umrah-packing-list/">&#129523; Free Umrah Checklist</a>
+<script>
+(function(){var p=document.getElementById('ckp'),pill=document.getElementById('ckpill'),k='ckp_seen',shown=false;
+function seen(){try{return Date.now()-(+localStorage.getItem(k)||0)<864e5}catch(e){return false}}
+function show(){if(shown)return;shown=true;p.classList.add('on');try{localStorage.setItem(k,Date.now())}catch(e){}}
+function close(){p.classList.remove('on');pill.style.display='block'}
+p.querySelector('.x').onclick=close;p.onclick=function(e){if(e.target===p)close()};
+if(seen()){pill.style.display='block'}else{setTimeout(show,12000)}})();
+</script>
 </body>
 </html>
