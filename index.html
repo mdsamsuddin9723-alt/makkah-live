@@ -131,29 +131,35 @@ Travel In Makkah · Your trusted Hajj &amp; Umrah companion · <a href="https://
 
 <!-- Free checklist popup -->
 <style>
-#ckp{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(8,20,38,.62);backdrop-filter:blur(3px);padding:16px}
+#ckp{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:16px}
 #ckp.on{display:flex;animation:ckf .35s ease}
 @keyframes ckf{from{opacity:0}to{opacity:1}}
-#ckp .bx{position:relative;max-width:420px;width:100%;background:linear-gradient(180deg,#132f52,#0c2240);color:#fff;border:1.5px solid #C9A962;border-radius:22px;padding:24px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:ckup .4s cubic-bezier(.2,.9,.3,1.2)}
+#ckp .bx{position:relative;max-width:420px;width:100%;background:radial-gradient(120% 80% at 50% 0%,#1d1a12 0%,#0b0b0b 60%);color:#fff;border:1.5px solid #C9A962;border-radius:22px;padding:24px 22px 22px;text-align:center;box-shadow:0 0 0 6px rgba(201,169,98,.08),0 30px 80px rgba(0,0,0,.7);animation:ckup .4s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes ckup{from{transform:translateY(30px) scale(.96)}to{transform:none}}
-#ckp img{width:150px;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotate(-3deg);margin:-60px auto 10px;display:block;border:2px solid #C9A962}
-#ckp .tg{display:inline-block;background:#C9A962;color:#0F2A4A;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:999px;padding:4px 12px}
-#ckp h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1;margin:10px 0 6px}
-#ckp p{margin:0 0 16px;opacity:.85;font-size:15px}
-#ckp a.go{display:block;background:linear-gradient(180deg,#E3C27A,#C9A962);color:#0F2A4A;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 10px 26px rgba(201,169,98,.35)}
+#ckp img{width:150px;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.7);transform:rotate(-3deg);margin:-60px auto 10px;display:block;border:2px solid #C9A962}
+#ckp .tg{display:inline-block;background:#C9A962;color:#000;font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:999px;padding:4px 12px}
+#ckp h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:29px;line-height:1.15;margin:12px 0 8px;color:#fff}
+#ckp h3 em{font-style:normal;color:#E3C27A}
+#ckp p{margin:0 0 18px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.5}
+#ckp a.go{position:relative;overflow:hidden;display:block;background:linear-gradient(180deg,#F1D58F 0%,#C9A962 55%,#A8863F 100%);color:#000;font-weight:900;font-size:19px;letter-spacing:.02em;padding:17px 14px;border-radius:14px;text-decoration:none;border:1px solid #F5E2AE;box-shadow:0 12px 30px rgba(201,169,98,.45);animation:ckpulse 2.2s ease-in-out infinite}
+#ckp a.go span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;opacity:.75;margin-top:3px}
+#ckp a.go:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:ckshine 2.8s ease-in-out infinite}
+@keyframes ckpulse{0%,100%{transform:scale(1);box-shadow:0 12px 30px rgba(201,169,98,.45)}50%{transform:scale(1.035);box-shadow:0 14px 42px rgba(201,169,98,.75)}}
+@keyframes ckshine{0%{left:-60%}60%,100%{left:130%}}
 #ckp .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:26px;opacity:.7;cursor:pointer}
-#ckp small{display:block;margin-top:10px;opacity:.6;font-size:12px}
-#ckpill{position:fixed;right:14px;bottom:14px;z-index:60;display:none;background:#C9A962;color:#0F2A4A;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#ckp small{display:block;margin-top:12px;color:rgba(255,255,255,.6);font-size:12px}
+#ckpill{position:fixed;right:14px;bottom:14px;z-index:60;display:none;background:#000;color:#E3C27A;border:1.5px solid #C9A962;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){#ckp a.go,#ckp a.go:after{animation:none}}
 </style>
 <div id="ckp" role="dialog" aria-label="Free Umrah packing checklist"><div class="bx">
 <button class="x" aria-label="Close">&times;</button>
 <img src="/umrah-packing-list/cover.webp" alt="Umrah Packing Checklist cover" width="150" height="194">
-<span class="tg">FREE PDF &bull; 2027</span>
-<h3>The Complete Umrah Packing Checklist</h3>
-<p>64 essentials, ihram scent-free swaps and a last-24-hours check. Tap to tick as you pack.</p>
-<a class="go" href="/umrah-packing-list/">&#11015; Get the Free Checklist</a>
-<small>16 pages &bull; no sign-up</small></div></div>
-<a id="ckpill" href="/umrah-packing-list/">&#129523; Free Umrah Checklist</a>
+<span class="tg">FREE GIFT FOR PILGRIMS &bull; 2027</span>
+<h3>Stand before the Kaaba<br><em>with a calm heart</em></h3>
+<p>Don&rsquo;t let a forgotten item steal your focus from your Umrah. Our free checklist covers all 64 essentials, the ihram rules and a final 24-hour check.</p>
+<a class="go" href="https://travelinmakkah.com/umrah-packing-list-essentials-you-must-not-forget/?utm_source=makkah-live&amp;utm_medium=popup&amp;utm_campaign=checklist">&#128331; Get My Free Checklist<span>Free PDF &bull; Instant download &bull; No sign-up</span></a>
+<small>Shared by Travel In Makkah, may Allah accept your Umrah</small></div></div>
+<a id="ckpill" href="https://travelinmakkah.com/umrah-packing-list-essentials-you-must-not-forget/?utm_source=makkah-live&amp;utm_medium=pill&amp;utm_campaign=checklist">&#128331; Free Umrah Checklist</a>
 <script>
 (function(){var p=document.getElementById('ckp'),pill=document.getElementById('ckpill'),k='ckp_seen',shown=false;
 function seen(){try{return Date.now()-(+localStorage.getItem(k)||0)<864e5}catch(e){return false}}
